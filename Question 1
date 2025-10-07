@@ -1,0 +1,32 @@
+# -----------------------------------
+# Question 1: Binomial model check
+# -----------------------------------
+
+import math
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Parameters
+n = 12       # number of trials
+p = 0.023    # probability of success
+k = 3        # find P(X=3)
+
+# Binomial probability mass function
+def binom_pmf(k, n, p):
+    return math.comb(n, k) * (p ** k) * ((1 - p) ** (n - k))
+
+# Generate PMF and CDF
+ks = np.arange(0, n + 1)
+pmf_vals = np.array([binom_pmf(int(ki), n, p) for ki in ks])
+cdf_vals = np.cumsum(pmf_vals)
+
+# Calculate specific results
+prob_k_eq_3 = binom_pmf(k, n, p)
+mean = n * p
+variance = n * p * (1 - p)
+
+# Display main results
+print(f"P(X=3) = {prob_k_eq_3:.10f}")
+print(f"Mean (E[X]) = {mean:.6f}")
+print(f"Variance (Var[X]) = {variance:.6f}")
